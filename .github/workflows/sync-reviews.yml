@@ -34,7 +34,7 @@ jobs:
           const path = require('node:path');
 
           const REVIEWS_PATH = path.join(process.cwd(), 'src', 'data', 'reviews.json');
-          const PLACE_CID = '5709935782097990968';
+          const SEARCH_QUERY = 'Dr. Samir Prajapati Shree Maa Krupa Clinic Rajkot';
           const MAX_REVIEWS = 9;
           const apiKey = (process.env.SERPAPI_KEY || '').trim();
 
@@ -43,61 +43,64 @@ jobs:
             process.exit(0);
           }
 
-          async function fetchJson(url) {
+          async function fetchJson(url, label) {
             const res = await fetch(url, { signal: AbortSignal.timeout(25000) });
             if (!res.ok) {
-              throw new Error(`HTTP ${res.status} ${res.statusText}`);
+              const errorBody = await res.text().catch(() => '');
+              console.log(`SerpApi ${label} failed: HTTP ${res.status} ${res.statusText}`);
+              if (errorBody) {
+                console.log(`SerpApi error body: ${errorBody.slice(0, 1500)}`);
+              }
+              return null;
             }
             return res.json();
           }
 
           async function run() {
-            // Step 1: Look up place details (rating, totalReviews, data_id) by CID
-            const placeUrl = new URL('https://serpapi.com/search.json');
-            placeUrl.searchParams.set('engine', 'google_maps');
-            placeUrl.searchParams.set('type', 'place');
-            placeUrl.searchParams.set('google_domain', 'google.com');
-            placeUrl.searchParams.set('cid', PLACE_CID);
-            placeUrl.searchParams.set('hl', 'en');
-            placeUrl.searchParams.set('api_key', apiKey);
+            // Step 1: Search Google Maps for the clinic to obtain data_id, rating, and totalReviews
+            const searchUrl =
+              'https://serpapi.com/search.json?engine=google_maps&type=search&hl=en' +
+              `&q=${encodeURIComponent(SEARCH_QUERY)}` +
+              `&api_key=${encodeURIComponent(apiKey)}`;
 
-            const placePayload = await fetchJson(placeUrl.toString());
-            const placeInfo = placePayload?.place_results;
-
-            if (!placeInfo || typeof placeInfo !== 'object') {
-              console.log('SerpApi place_results missing or empty. Leaving src/data/reviews.json unchanged.');
+            const searchPayload = await fetchJson(searchUrl, 'google_maps search');
+            if (!searchPayload) {
+              console.log('Leaving src/data/reviews.json unchanged.');
               process.exit(0);
             }
 
-            let rawReviews = [];
-
-            // Step 2: Fetch full reviews via google_maps_reviews when data_id is available
-            if (typeof placeInfo.data_id === 'string' && placeInfo.data_id.trim()) {
-              const reviewsUrl = new URL('https://serpapi.com/search.json');
-              reviewsUrl.searchParams.set('engine', 'google_maps_reviews');
-              reviewsUrl.searchParams.set('data_id', placeInfo.data_id.trim());
-              reviewsUrl.searchParams.set('sort_by', 'qualityScore');
-              reviewsUrl.searchParams.set('hl', 'en');
-              reviewsUrl.searchParams.set('api_key', apiKey);
-
-              const reviewsPayload = await fetchJson(reviewsUrl.toString());
-              if (Array.isArray(reviewsPayload?.reviews)) {
-                rawReviews = reviewsPayload.reviews;
-              }
+            const place = searchPayload?.place_results || searchPayload?.local_results?.[0];
+            if (!place || typeof place !== 'object') {
+              console.log('No place_results or local_results[0] found. Leaving src/data/reviews.json unchanged.');
+              process.exit(0);
             }
 
-            // Fallback to inline user_reviews from google_maps payload if present
-            if (rawReviews.length === 0 && Array.isArray(placeInfo?.user_reviews?.most_relevant)) {
-              rawReviews = placeInfo.user_reviews.most_relevant;
+            const dataId = typeof place.data_id === 'string' ? place.data_id.trim() : '';
+            if (!dataId) {
+              console.log('Place result did not include data_id. Leaving src/data/reviews.json unchanged.');
+              process.exit(0);
             }
 
-            const cleanedReviews = rawReviews
+            // Step 2: Fetch full reviews via google_maps_reviews using data_id
+            const reviewsUrl =
+              'https://serpapi.com/search.json?engine=google_maps_reviews' +
+              `&data_id=${encodeURIComponent(dataId)}` +
+              '&hl=en&sort_by=qualityScore' +
+              `&api_key=${encodeURIComponent(apiKey)}`;
+
+            const reviewsPayload = await fetchJson(reviewsUrl, 'google_maps_reviews');
+            if (!reviewsPayload || !Array.isArray(reviewsPayload.reviews)) {
+              console.log('SerpApi reviews payload missing or invalid. Leaving src/data/reviews.json unchanged.');
+              process.exit(0);
+            }
+
+            const cleanedReviews = reviewsPayload.reviews
               .map((item, idx) => {
-                const text = String(item?.snippet ?? item?.text ?? item?.description ?? '').trim();
-                const author = String(item?.user?.name ?? item?.username ?? 'Google User').trim();
+                const text = String(item?.snippet || item?.extracted_snippet?.original || '').trim();
+                const author = String(item?.user?.name || 'Google User').trim();
                 const ratingVal = Number(item?.rating);
-                const relativeTime = String(item?.date ?? item?.relative_time_description ?? '').trim();
-                const id = String(item?.review_id ?? `${author.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${idx}`);
+                const relativeTime = String(item?.date || '').trim();
+                const id = String(item?.review_id || `${author.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${idx}`);
                 return {
                   id,
                   author,
@@ -121,8 +124,8 @@ jobs:
               // Use defaults above
             }
 
-            const nextRating = Number(placeInfo.rating);
-            const nextTotal = Number(placeInfo.reviews);
+            const nextRating = Number(place.rating);
+            const nextTotal = Number(place.reviews);
 
             const output = {
               rating: Number.isFinite(nextRating) && nextRating > 0 ? Number(nextRating.toFixed(1)) : existing.rating,
