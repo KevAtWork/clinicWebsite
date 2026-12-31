@@ -1,6 +1,11 @@
 name: Sync Google Reviews (SerpApi)
 
 on:
+  push:
+    branches:
+      - feat/editorial-reviews-mobile-fixes
+    paths:
+      - '.github/workflows/sync-reviews.yml'
   schedule:
     - cron: '0 3 */10 * *'
   workflow_dispatch:
@@ -137,6 +142,8 @@ jobs:
           EOF
 
       - name: Commit and push updated reviews if changed
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           if git diff --quiet src/data/reviews.json; then
             echo "No changes to src/data/reviews.json."
@@ -146,4 +153,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/reviews.json
           git commit -m "chore: auto-sync google reviews"
-          git push
+          git push origin "HEAD:${TARGET_BRANCH}"
