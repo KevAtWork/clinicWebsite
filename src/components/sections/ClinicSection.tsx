@@ -200,13 +200,12 @@ export const ClinicSection: React.FC = () => {
 
           {/* Right: Live Embedded Google Map */}
           <Reveal delay={0.1} className="lg:col-span-7 flex flex-col gap-4">
-            <div className="flex-1 min-h-[360px] lg:min-h-[450px] rounded-2xl overflow-hidden border border-[#d4d6cc] bg-[#e5e8df] shadow-card-soft">
+            <div className="relative w-full h-[320px] md:h-[420px] lg:h-full lg:min-h-[420px] overflow-hidden rounded-2xl border border-[#1F2D24]/10 bg-[#e5e8df] shadow-card-soft">
               <iframe
                 src={EMBED_MAP_URL}
                 title="Google Map showing Shree Maa Krupa Clinic — Dr. Samir Prajapati, Vidhya Nagar Main Road, Rajkot"
-                width="100%"
-                height="100%"
-                style={{ border: 0, minHeight: '360px', filter: 'saturate(0.88)' }}
+                className="w-full h-full block border-0"
+                style={{ filter: 'saturate(0.88)' }}
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

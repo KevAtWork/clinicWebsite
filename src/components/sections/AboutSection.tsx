@@ -35,12 +35,12 @@ export const AboutSection: React.FC = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-[#eeeee7] py-20 sm:py-28 border-b border-[#dedfd6]"
+      className="bg-[#eeeee7] py-16 sm:py-24 lg:py-28 border-b border-[#dedfd6]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left column: authentic portrait plate + philosophy card */}
-          <Reveal className="lg:col-span-5 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-16 items-start">
+          {/* Left column: authentic portrait plate + philosophy card (hidden on mobile to avoid duplicate portrait below Hero) */}
+          <Reveal className="hidden lg:block lg:col-span-5 relative">
             <div className="relative max-w-[440px] mx-auto lg:mx-0">
               <div className="relative rounded-[1.5rem] overflow-hidden border border-[#d6dad0] bg-gradient-to-b from-[#e4e9e1] to-[#d6ddd2] pt-8 px-6 shadow-editorial">
                 <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#35483b] mb-3">

@@ -1,0 +1,149 @@
+name: Sync Google Reviews (SerpApi)
+
+on:
+  schedule:
+    - cron: '0 3 */10 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch and update src/data/reviews.json
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const REVIEWS_PATH = path.join(process.cwd(), 'src', 'data', 'reviews.json');
+          const PLACE_CID = '5709935782097990968';
+          const MAX_REVIEWS = 9;
+          const apiKey = (process.env.SERPAPI_KEY || '').trim();
+
+          if (!apiKey) {
+            console.log('SERPAPI_KEY secret is not configured. Leaving src/data/reviews.json unchanged.');
+            process.exit(0);
+          }
+
+          async function fetchJson(url) {
+            const res = await fetch(url, { signal: AbortSignal.timeout(25000) });
+            if (!res.ok) {
+              throw new Error(`HTTP ${res.status} ${res.statusText}`);
+            }
+            return res.json();
+          }
+
+          async function run() {
+            // Step 1: Look up place details (rating, totalReviews, data_id) by CID
+            const placeUrl = new URL('https://serpapi.com/search.json');
+            placeUrl.searchParams.set('engine', 'google_maps');
+            placeUrl.searchParams.set('type', 'place');
+            placeUrl.searchParams.set('google_domain', 'google.com');
+            placeUrl.searchParams.set('cid', PLACE_CID);
+            placeUrl.searchParams.set('hl', 'en');
+            placeUrl.searchParams.set('api_key', apiKey);
+
+            const placePayload = await fetchJson(placeUrl.toString());
+            const placeInfo = placePayload?.place_results;
+
+            if (!placeInfo || typeof placeInfo !== 'object') {
+              console.log('SerpApi place_results missing or empty. Leaving src/data/reviews.json unchanged.');
+              process.exit(0);
+            }
+
+            let rawReviews = [];
+
+            // Step 2: Fetch full reviews via google_maps_reviews when data_id is available
+            if (typeof placeInfo.data_id === 'string' && placeInfo.data_id.trim()) {
+              const reviewsUrl = new URL('https://serpapi.com/search.json');
+              reviewsUrl.searchParams.set('engine', 'google_maps_reviews');
+              reviewsUrl.searchParams.set('data_id', placeInfo.data_id.trim());
+              reviewsUrl.searchParams.set('sort_by', 'qualityScore');
+              reviewsUrl.searchParams.set('hl', 'en');
+              reviewsUrl.searchParams.set('api_key', apiKey);
+
+              const reviewsPayload = await fetchJson(reviewsUrl.toString());
+              if (Array.isArray(reviewsPayload?.reviews)) {
+                rawReviews = reviewsPayload.reviews;
+              }
+            }
+
+            // Fallback to inline user_reviews from google_maps payload if present
+            if (rawReviews.length === 0 && Array.isArray(placeInfo?.user_reviews?.most_relevant)) {
+              rawReviews = placeInfo.user_reviews.most_relevant;
+            }
+
+            const cleanedReviews = rawReviews
+              .map((item, idx) => {
+                const text = String(item?.snippet ?? item?.text ?? item?.description ?? '').trim();
+                const author = String(item?.user?.name ?? item?.username ?? 'Google User').trim();
+                const ratingVal = Number(item?.rating);
+                const relativeTime = String(item?.date ?? item?.relative_time_description ?? '').trim();
+                const id = String(item?.review_id ?? `${author.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${idx}`);
+                return {
+                  id,
+                  author,
+                  rating: Number.isFinite(ratingVal) && ratingVal > 0 ? Math.min(5, Math.round(ratingVal)) : 5,
+                  relativeTime,
+                  text,
+                };
+              })
+              .filter((r) => r.text.length > 0)
+              .slice(0, MAX_REVIEWS);
+
+            if (cleanedReviews.length === 0) {
+              console.log('No non-empty reviews returned by SerpApi. Leaving src/data/reviews.json unchanged.');
+              process.exit(0);
+            }
+
+            let existing = { rating: 4.9, totalReviews: 53 };
+            try {
+              existing = JSON.parse(fs.readFileSync(REVIEWS_PATH, 'utf8'));
+            } catch {
+              // Use defaults above
+            }
+
+            const nextRating = Number(placeInfo.rating);
+            const nextTotal = Number(placeInfo.reviews);
+
+            const output = {
+              rating: Number.isFinite(nextRating) && nextRating > 0 ? Number(nextRating.toFixed(1)) : existing.rating,
+              totalReviews: Number.isFinite(nextTotal) && nextTotal > 0 ? Math.round(nextTotal) : existing.totalReviews,
+              lastUpdated: new Date().toISOString(),
+              reviews: cleanedReviews,
+            };
+
+            fs.writeFileSync(REVIEWS_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+            console.log(`Synced ${cleanedReviews.length} reviews (rating ${output.rating}, total ${output.totalReviews}).`);
+          }
+
+          run().catch((err) => {
+            console.log(`SerpApi sync skipped safely: ${err?.message || err}`);
+            process.exit(0);
+          });
+          EOF
+
+      - name: Commit and push updated reviews if changed
+        run: |
+          if git diff --quiet src/data/reviews.json; then
+            echo "No changes to src/data/reviews.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/reviews.json
+          git commit -m "chore: auto-sync google reviews"
+          git push
