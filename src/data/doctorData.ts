@@ -830,8 +830,8 @@ export const clinicInfo: ClinicInfo = {
   name: 'Shree Maa Krupa Clinic (શ્રી મા કૃપા ક્લિનિક)',
   doctorName: 'Dr. Samir Prajapati, MD (Medicine)',
   address: {
-    line1: '2nd Floor, Clinic Centre, 13 Manhar Plot Corner',
-    line2: 'Vidyanagar Main Road, Opp. Patel Boarding, Virani Chowk',
+    line1: '2nd Floor, Clinic Center, 13 - Manahar Plot Corner',
+    line2: 'Vidhya Nagar Main Road, Opp. Patel Boarding',
     city: 'Rajkot',
     state: 'Gujarat',
     postalCode: '360005',

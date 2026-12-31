@@ -1,210 +1,188 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { SectionHeading } from '../ui/SectionHeading';
-import { getImage } from '../../lib/imageRegistry';
-import { CheckCircle2, ArrowUpRight, Activity, ShieldCheck, Thermometer, Stethoscope } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpRight,
+  Check,
+  ShieldCheck,
+  Stethoscope,
+  Thermometer,
+  Wind,
+} from 'lucide-react';
+import { Reveal } from '@/components/ui/Reveal';
 
-interface SpecializationCard {
+interface SpecialtyItem {
   number: string;
-  category: string;
-  badge: string;
+  tag: string;
   title: string;
-  subtitle: string;
-  imageUrl: string;
   description: string;
-  protocols: string[];
+  conditions: string[];
   icon: React.ComponentType<{ className?: string }>;
+  spanClass: string;
 }
 
-const specializations: SpecializationCard[] = [
+const SPECIALTIES: SpecialtyItem[] = [
   {
     number: '01',
-    category: 'CARDIOMETABOLIC MEDICINE',
-    badge: 'Primary Clinical Focus',
-    title: 'Hypertension & Type 2 Diabetes Mellitus',
-    subtitle: 'LIFESTYLE DISEASE REVERSAL & ORGAN DEFENSE',
-    imageUrl: getImage('expertiseMetabolic'),
-    description: 'Longitudinal management of essential hypertension, refractory metabolic syndrome, and Type 2 Diabetes to safeguard long-term cardiovascular, renal, and neurological health.',
-    protocols: [
-      'Individualized glycemic targets & careful insulin titration',
-      'Refractory & secondary hypertension diagnostic workup',
-      'Targeted microvascular (kidney & retina) organ defense',
+    tag: 'Primary Clinical Focus',
+    title: 'Diabetes, Hypertension & Cardiometabolic Care',
+    description:
+      'Longitudinal management of blood pressure, Type 2 diabetes, cholesterol, and thyroid imbalances tailored to everyday Gujarati dietary patterns.',
+    conditions: [
+      'Type 2 Diabetes & HbA1c optimization',
+      'Refractory & essential hypertension',
+      'Kidney & cardiovascular risk screening',
+      'Hypo- & hyperthyroidism stabilization',
     ],
     icon: Activity,
+    spanClass: 'lg:col-span-7',
   },
   {
     number: '02',
-    category: 'RHEUMATOLOGY & AUTOIMMUNE CARE',
-    badge: 'Joint Preservation',
-    title: 'Rheumatological & Chronic Arthritis Care',
-    subtitle: 'AUTOIMMUNE DIFFERENTIAL & PAIN RESOLUTION',
-    imageUrl: getImage('expertiseRheumatology'),
-    description: 'Early differential diagnosis and evidence-grounded therapeutic regimens for Rheumatoid Arthritis, Gout, Ankylosing Spondylitis, and systemic autoimmune arthropathies.',
-    protocols: [
-      'Early serological profiling (Anti-CCP, RA factor, ANA kinetics)',
-      'Targeted uric acid suppression in recurrent gouty flares',
-      'Long-term biological and DMARD therapy monitoring',
+    tag: 'Diagnostic Edge',
+    title: 'Rheumatology & Joint Disorders',
+    description:
+      'Early immunologic differentiation and targeted long-term therapy for swollen joints, morning stiffness, elevated uric acid, and spinal pain.',
+    conditions: [
+      'Rheumatoid Arthritis & DMARD therapy',
+      'Acute & chronic Gout',
+      'Ankylosing Spondylitis & back pain',
     ],
     icon: ShieldCheck,
+    spanClass: 'lg:col-span-5',
   },
   {
     number: '03',
-    category: 'INFECTIOUS PATHOLOGY',
-    badge: 'Acute Clinical Workup',
-    title: 'Complex Fevers & Pyrexia of Unknown Origin',
-    subtitle: 'SYSTEMATIC PUO WORKUPS & TROPICAL MEDICINE',
-    imageUrl: getImage('expertiseInfectious'),
-    description: 'Disciplined diagnostic evaluation for prolonged fevers of unknown origin (PUO), high-risk Dengue platelet monitoring, Malaria, and acute tropical infectious conditions.',
-    protocols: [
-      'Algorithmic fever trajectory tracking & biomarker analysis',
-      'Serial hematocrit and critical-phase platelet vigilance',
-      'Judicious, culture-guided antimicrobial stewardship',
+    tag: 'Acute Workup',
+    title: 'Infectious Diseases & Complex Fevers (PUO)',
+    description:
+      'Disciplined bedside evaluation, serial platelet monitoring, and culture-guided treatment for tropical fevers and unexplained prolonged illness.',
+    conditions: [
+      'Dengue, Malaria & Chikungunya',
+      'Typhoid & Brucellosis workup',
+      'Pyrexia of Unknown Origin (PUO)',
     ],
     icon: Thermometer,
+    spanClass: 'lg:col-span-5',
   },
   {
     number: '04',
-    category: 'DIAGNOSTIC ACUMEN',
-    badge: 'Clinical Core',
-    title: 'Comprehensive Examination & Second Opinions',
-    subtitle: 'BEDSIDE INVESTIGATION & EVIDENCE PARTNERSHIP',
-    imageUrl: getImage('philosophyListening'),
-    description: 'Meticulous physical examination, detailed historical medical review, and multi-system synthesis before recommending invasive diagnostic tests or hospital admission.',
-    protocols: [
-      'Unhurried physical examination & cardiovascular auscultation',
-      'Multi-system medication reconciliation & adverse interaction check',
-      'Empathetic consultations in English, ગુજરાતી, and हिंदी',
+    tag: 'Multi-System Medicine',
+    title: 'Respiratory, Gastrointestinal & Adult Health',
+    description:
+      'Comprehensive evaluation for chronic airway disorders, pneumonia, digestive and hepatic conditions, medication reconciliation, and second opinions.',
+    conditions: [
+      'Bronchial Asthma, COPD & Pneumonia',
+      'Jaundice, Hepatitis & GI infections',
+      'Preventive adult health audits (35+)',
+      'Elderly multi-morbidity coordination',
     ],
-    icon: Stethoscope,
+    icon: Wind,
+    spanClass: 'lg:col-span-7',
   },
 ];
 
 export const ExpertiseSection: React.FC = () => {
   return (
-    <section id="expertise" className="py-24 sm:py-32 border-t border-border relative bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <SectionHeading
-          number="02 / CLINICAL SPECIALIZATIONS"
-          title="Disciplined Internal"
-          serifWord="Medicine"
-          subtitle="A structured 4-pillar clinical framework dedicated to chronic disease reversal, infectious diagnosis, and rheumatological care."
-        />
+    <section
+      id="specialties"
+      aria-labelledby="specialties-heading"
+      className="bg-[#f7f6f0] py-20 sm:py-28 border-b border-[#dedfd6]"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Heading row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+          <Reveal>
+            <div className="editorial-kicker mb-4">
+              <span className="font-mono text-[11px]">02</span>
+              <span className="editorial-kicker-rule" />
+              <span>Specialties &amp; Conditions</span>
+            </div>
+            <h2
+              id="specialties-heading"
+              className="font-serif text-[clamp(2.35rem,4.6vw,3.75rem)] leading-[1.02] font-medium text-[#1f2620]"
+            >
+              Disciplined internal <em className="text-[#35483b] font-normal">medicine.</em>
+            </h2>
+          </Reveal>
 
-        {/* 
-          EDITORIAL COLLAGE CATALOGUE
-          Asymmetrical, layered lookbook cards with archival indexing, 
-          tactile stamps, varied proportions, and high-impact visual depth.
-        */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mt-14">
-          {specializations.map((spec, idx) => {
-            const Icon = spec.icon;
-            // Create an asymmetrical catalogue collage rhythm:
-            // Item 0: 7 cols (featured wide dossier)
-            // Item 1: 5 cols (tall editorial card)
-            // Item 2: 5 cols (acute diagnostic dossier)
-            // Item 3: 7 cols (broad bedside consultation plate)
-            const colSpan = idx === 0 || idx === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
+          <Reveal delay={0.08} className="max-w-sm">
+            <p className="text-[0.9375rem] leading-[1.7] text-[#555c53]">
+              Clear, evidence-based consultations covering acute infections, chronic lifestyle
+              conditions, and multi-system diagnostics for adults and seniors across Rajkot.
+            </p>
+          </Reveal>
+        </div>
 
+        {/* Asymmetric editorial bento grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          {SPECIALTIES.map((item, idx) => {
+            const Icon = item.icon;
             return (
-              <motion.article
-                key={spec.number}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className={`${colSpan} group relative rounded-3xl border border-border/90 bg-card hover:border-primary/50 transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1`}
-              >
-                {/* Catalogue Header Strip / Archival Index Tab */}
-                <div className="flex items-start sm:items-center justify-between px-4 sm:px-6 py-3.5 bg-muted/40 border-b border-border text-xs sm:text-sm font-mono tracking-wider text-muted-foreground uppercase gap-2 flex-wrap">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-                    <span className="font-semibold text-foreground shrink-0">CAT. {spec.number}</span>
-                    <span className="text-border shrink-0">•</span>
-                    <span className="text-foreground/80 truncate">{spec.category}</span>
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-card border border-border font-semibold text-xs text-primary shadow-2xs shrink-0 whitespace-nowrap">
-                    {spec.badge}
-                  </span>
-                </div>
-
-                {/* Photo Plate with Collage Frame */}
-                <div className="relative p-5 pb-0">
-                  <div className="relative h-56 sm:h-64 w-full rounded-2xl overflow-hidden border border-border/80 bg-muted shadow-inner">
-                    <img
-                      src={spec.imageUrl}
-                      alt={spec.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover brightness-[1.03] contrast-[1.03] group-hover:scale-105 group-hover:brightness-[1.08] transition-all duration-700 ease-out"
-                    />
-                    {/* Legibility gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-
-                    {/* Floating Archival Stamp Pill */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-xs font-mono tracking-wider uppercase text-white font-semibold shadow-xs">
-                        <Icon className="w-3.5 h-3.5 text-primary" />
-                        <span>ARCHIVE SPECIMEN</span>
+              <Reveal key={item.number} delay={idx * 0.06} className={item.spanClass}>
+                <article className="h-full rounded-2xl bg-[#fffefa] border border-[#dedfd6] p-6 sm:p-8 flex flex-col justify-between shadow-card-soft transition-all duration-300 hover:border-[#4f6657]/50 hover:-translate-y-0.5 hover:shadow-card-hover">
+                  <div>
+                    {/* Top index bar */}
+                    <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#ecece4]">
+                      <div className="flex items-center gap-3">
+                        <span className="w-10 h-10 rounded-full bg-[#e7ebe3] text-[#35483b] inline-flex items-center justify-center shrink-0">
+                          <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[12px] font-medium text-[#4f6657]">
+                          {item.number}
+                        </span>
+                      </div>
+                      <span className="px-3 py-1 rounded-full bg-[#f4f5f0] border border-[#dfe3da] text-[11px] font-semibold uppercase tracking-[0.1em] text-[#4f6657] whitespace-nowrap">
+                        {item.tag}
                       </span>
                     </div>
 
-                    {/* Title overlay on photo */}
-                    <div className="absolute bottom-4 left-5 right-5 z-10">
-                      <div className="text-xs sm:text-sm font-mono tracking-wider uppercase text-neutral-200 font-semibold mb-1">
-                        {spec.subtitle}
-                      </div>
-                      <h3 className="text-xl sm:text-2xl font-serif font-light text-white leading-snug">
-                        {spec.title}
-                      </h3>
-                    </div>
+                    <h3 className="mt-6 font-serif text-[1.7rem] sm:text-[1.9rem] leading-[1.12] font-medium text-[#1f2620]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-[0.95rem] leading-[1.68] text-[#4c544b]">
+                      {item.description}
+                    </p>
                   </div>
-                </div>
 
-                {/* Catalogue Content Body & Field Protocols */}
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
-                  <p className="text-sm font-light text-foreground/85 leading-relaxed">
-                    {spec.description}
-                  </p>
-
-                  {/* Structured Clinical Field Protocols Checklist */}
-                  <div className="space-y-2.5 pt-4 border-t border-border/80 bg-muted/20 -mx-6 sm:-mx-7 -mb-6 sm:-mb-7 p-6 sm:p-7">
-                    <div className="flex items-center justify-between text-xs font-mono tracking-wider uppercase text-muted-foreground font-semibold pb-1 border-b border-border/60">
-                      <div className="flex items-center gap-1.5">
-                        <Icon className="w-3.5 h-3.5 text-primary" />
-                        <span className="font-semibold text-foreground">CLINICAL PROTOCOLS</span>
-                      </div>
-                      <span>VOL. 0{idx + 1}</span>
-                    </div>
-
-                    <div className="space-y-2 pt-1">
-                      {spec.protocols.map((protocol, pIdx) => (
-                        <div key={pIdx} className="flex items-start gap-2.5 text-sm font-mono text-foreground/90">
-                          <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                          <span className="leading-snug">{protocol}</span>
-                        </div>
+                  <div className="mt-7 pt-5 border-t border-[#ecece4]">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                      {item.conditions.map((cond) => (
+                        <li
+                          key={cond}
+                          className="flex items-start gap-2.5 text-[0.875rem] text-[#333a33]"
+                        >
+                          <Check className="w-4 h-4 text-[#4f6657] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{cond}</span>
+                        </li>
                       ))}
-                    </div>
-
-                    {/* Bottom Action Hint */}
-                    <div className="pt-3.5 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-border/60 text-xs sm:text-sm font-mono">
-                      <span className="text-muted-foreground">
-                        Consultation at Shree Maa Krupa Clinic
-                      </span>
-                      <a
-                        href="#clinic"
-                        className="inline-flex items-center gap-1.5 text-primary hover:text-foreground font-semibold transition-colors cursor-pointer group/link self-start sm:self-auto"
-                      >
-                        <span>Visiting Details</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                      </a>
-                    </div>
+                    </ul>
                   </div>
-                </div>
-              </motion.article>
+                </article>
+              </Reveal>
             );
           })}
         </div>
+
+        {/* Calm consultation footnote */}
+        <Reveal delay={0.12} className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-[#eeeee7] border border-[#dedfd6] px-6 py-4">
+          <div className="flex items-center gap-3 text-[0.9rem] text-[#3f4740]">
+            <Stethoscope className="w-4 h-4 text-[#35483b] shrink-0" aria-hidden="true" />
+            <span>
+              In-clinic consultations &amp; teleconsultations available for established or outstation patients.
+            </span>
+          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[#35483b] hover:text-[#1f2620] whitespace-nowrap shrink-0 transition-colors"
+          >
+            <span>Visit Shree Maa Krupa Clinic</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );
 };
+
+export default ExpertiseSection;

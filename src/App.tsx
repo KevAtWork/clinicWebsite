@@ -1,45 +1,48 @@
-import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/ui/Navbar';
+import React, { useEffect, useState } from 'react';
+import { SiteHeader } from './components/ui/SiteHeader';
+import { MobileActionBar } from './components/ui/MobileActionBar';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { ExpertiseSection } from './components/sections/ExpertiseSection';
+import { ValuesSection } from './components/sections/ValuesSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
-import { PhilosophySection } from './components/sections/PhilosophySection';
+import { TestimonialsSection } from './components/sections/TestimonialsSection';
+import { FAQSection } from './components/sections/FAQSection';
 import { ClinicSection } from './components/sections/ClinicSection';
-import { Footer } from './components/sections/Footer';
-
-const MemoizedHeroSection = React.memo(HeroSection);
-const MemoizedAboutSection = React.memo(AboutSection);
-const MemoizedExpertiseSection = React.memo(ExpertiseSection);
-const MemoizedExperienceSection = React.memo(ExperienceSection);
-const MemoizedPhilosophySection = React.memo(PhilosophySection);
-const MemoizedClinicSection = React.memo(ClinicSection);
-const MemoizedFooter = React.memo(Footer);
+import { SiteFooter } from './components/sections/SiteFooter';
 
 export function App() {
-  // Active section tracking for navbar
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sectionIds = ['hero', 'profile', 'expertise', 'experience', 'philosophy', 'clinic'];
+    const sectionIds = [
+      'home',
+      'about',
+      'specialties',
+      'approach',
+      'experience',
+      'reviews',
+      'faq',
+      'contact',
+    ];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
 
-    // Use IntersectionObserver to avoid scroll event layout thrashing
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting);
         if (visible.length > 0) {
           visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          const topId = visible[0].target.id;
-          setActiveSection((prev) => (prev !== topId ? topId : prev));
+          const id = visible[0].target.id;
+          const mapped = id === 'experience' ? 'approach' : id;
+          setActiveSection((prev) => (prev !== mapped ? mapped : prev));
         }
       },
       {
-        rootMargin: '-15% 0px -40% 0px',
+        rootMargin: '-18% 0px -45% 0px',
         threshold: [0.1, 0.3, 0.6],
       }
     );
@@ -49,34 +52,26 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground font-sans overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f7f6f0] text-[#1f2620] font-sans overflow-x-clip">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
 
-      {/* Sticky Adaptive Glass Navbar */}
-      <Navbar activeSection={activeSection} />
+      <SiteHeader activeSection={activeSection} />
 
-      {/* Main Medical Portfolio Page Flow — 6 High-Impact Sections */}
-      <main>
-        {/* 01. HERO / DOCTOR IDENTITY */}
-        <MemoizedHeroSection />
-
-        {/* 02. PROFESSIONAL PROFILE (Merged Biography, Pedigree & Credentials) */}
-        <MemoizedAboutSection />
-
-        {/* 03. AREAS OF EXPERTISE (Compact 4-Card Medical Bento) */}
-        <MemoizedExpertiseSection />
-
-        {/* 04. PROFESSIONAL JOURNEY (Concise 4-Milestone Timeline) */}
-        <MemoizedExperienceSection />
-
-        {/* 05. CLINICAL PHILOSOPHY (Maximalist Typography Pause) */}
-        <MemoizedPhilosophySection />
-
-        {/* 06. CLINIC & CONTACT (Merged Shree Maa Krupa Clinic & Practice Information) */}
-        <MemoizedClinicSection />
+      <main id="main-content">
+        <HeroSection />
+        <AboutSection />
+        <ExpertiseSection />
+        <ValuesSection />
+        <ExperienceSection />
+        <TestimonialsSection />
+        <FAQSection />
+        <ClinicSection />
       </main>
 
-      {/* Minimalist Editorial Footer */}
-      <MemoizedFooter />
+      <SiteFooter />
+      <MobileActionBar />
     </div>
   );
 }

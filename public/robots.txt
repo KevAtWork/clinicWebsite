@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maakrupaclinic.com/sitemap.xml

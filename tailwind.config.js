@@ -7,6 +7,25 @@ export default {
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
+        paper: {
+          DEFAULT: '#f7f6f0',
+          deep: '#eeeee7',
+          warm: '#f0eee6',
+        },
+        ivory: '#fffefa',
+        ink: {
+          DEFAULT: '#1f2620',
+          soft: '#3f4740',
+        },
+        sage: {
+          DEFAULT: '#718477',
+          dark: '#35483b',
+          deep: '#28372e',
+          mid: '#4f6657',
+          soft: '#e7ebe3',
+          muted: '#c3d0c2',
+        },
+        line: '#dedfd6',
         card: {
           DEFAULT: 'var(--card)',
           foreground: 'var(--card-foreground)',
@@ -41,35 +60,14 @@ export default {
         border: 'var(--border)',
         input: 'var(--input)',
         ring: 'var(--ring)',
-        sidebar: {
-          DEFAULT: 'var(--sidebar)',
-          foreground: 'var(--sidebar-foreground)',
-          primary: 'var(--sidebar-primary)',
-          'primary-foreground': 'var(--sidebar-primary-foreground)',
-          accent: 'var(--sidebar-accent)',
-          'accent-foreground': 'var(--sidebar-accent-foreground)',
-          border: 'var(--sidebar-border)',
-          ring: 'var(--sidebar-ring)',
-        },
-        chart: {
-          1: 'var(--chart-1)',
-          2: 'var(--chart-2)',
-          3: 'var(--chart-3)',
-          4: 'var(--chart-4)',
-          5: 'var(--chart-5)',
-        },
-        // Legacy fallbacks kept for safety
-        void: '#030303',
-        noir: '#0A0A0A',
-        surface: '#111111',
       },
       fontFamily: {
-        sans: ['Antic', '"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'Signifier', 'Playfair Display', 'Georgia', 'serif'],
-        mono: ['"JetBrains Mono"', 'Courier New', 'monospace'],
+        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', '"Iowan Old Style"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        xs: ['0.8125rem', { lineHeight: '1.25rem' }], // 13px instead of 12px for enhanced baseline legibility
+        xs: ['0.8125rem', { lineHeight: '1.25rem' }],
       },
       borderRadius: {
         DEFAULT: 'var(--radius)',
@@ -80,22 +78,14 @@ export default {
         '2xl': 'calc(var(--radius) + 8px)',
         '3xl': 'calc(var(--radius) + 14px)',
       },
+      boxShadow: {
+        editorial: '0 22px 50px -24px rgba(31, 38, 32, 0.16), 0 4px 14px -4px rgba(31, 38, 32, 0.06)',
+        'card-soft': '0 10px 30px -18px rgba(31, 38, 32, 0.12), 0 1px 3px rgba(31, 38, 32, 0.04)',
+        'card-hover': '0 20px 40px -20px rgba(40, 55, 46, 0.18), 0 4px 12px -4px rgba(31, 38, 32, 0.06)',
+      },
       letterSpacing: {
-        widest: '0.25em',
-        tightest: '-0.04em',
-      },
-      backdropBlur: {
-        xs: '2px',
-      },
-      animation: {
-        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 8s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
+        widest: '0.2em',
+        tightest: '-0.035em',
       },
     },
   },

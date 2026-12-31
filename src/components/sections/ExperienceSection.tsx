@@ -1,30 +1,29 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { SectionHeading } from '../ui/SectionHeading';
 import { MapPin } from 'lucide-react';
+import { Reveal } from '@/components/ui/Reveal';
 
-const milestones = [
+const MILESTONES = [
   {
     year: '1997',
-    role: 'Bachelor of Medicine & Surgery (M.B.B.S.)',
+    role: 'M.B.B.S.',
     institution: 'Smt. NHL Municipal Medical College / Gujarat University',
     location: 'Ahmedabad',
   },
   {
     year: '2001',
-    role: 'Doctor of Medicine (M.D. in Internal Medicine)',
-    institution: 'B.J. Medical College (BJMC) & Civil Hospital',
+    role: 'M.D. in Medicine',
+    institution: 'B.J. Medical College (BJMC) & Civil Hospital · GMC Reg. G-10961',
     location: 'Ahmedabad',
   },
   {
     year: '2004 – 2006',
     role: 'Assistant Professor of Medicine',
-    institution: 'V.S. General Hospital & Smt. NHL MMC',
+    institution: 'V.S. General Hospital & Smt. NHL Municipal Medical College',
     location: 'Ahmedabad',
   },
   {
-    year: '2007 – Present',
-    role: 'Director & Chief Consultant Physician',
+    year: '2006 – Present',
+    role: 'Director & Senior Consultant Physician',
     institution: 'Shree Maa Krupa Clinic',
     location: 'Rajkot',
   },
@@ -32,53 +31,60 @@ const milestones = [
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <section id="experience" className="py-24 sm:py-32 border-t border-border relative bg-background">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <SectionHeading
-          number="03 / PROFESSIONAL JOURNEY"
-          title="Career Milestones &"
-          serifWord="Appointments"
-          subtitle="A clear chronological timeline of academic appointments and private hospital practice."
-          className="text-left"
-        />
-
-        {/* Minimalist 4-Step Timeline */}
-        <div className="relative mt-12 border-l border-border pl-6 sm:pl-8 ml-2 sm:ml-4 space-y-10">
-          {milestones.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="relative group"
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="bg-[#f0eee6] py-20 sm:py-24 border-b border-[#dedfd6]"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <Reveal className="lg:col-span-4 text-left">
+            <div className="editorial-kicker mb-4">
+              <span className="font-mono text-[11px]">04</span>
+              <span className="editorial-kicker-rule" />
+              <span>Career Journey</span>
+            </div>
+            <h2
+              id="experience-heading"
+              className="font-serif text-[clamp(2.15rem,4vw,3.15rem)] leading-[1.04] font-medium text-[#1f2620]"
             >
-              {/* Timeline Dot */}
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-primary bg-background group-hover:scale-125 transition-transform" />
+              Milestones &amp; <em className="text-[#35483b] font-normal">appointments.</em>
+            </h2>
+            <p className="mt-4 text-[0.9375rem] leading-[1.7] text-[#555c53]">
+              Training rooted in Western India’s premier teaching hospitals, dedicated to families across Rajkot and Saurashtra.
+            </p>
+          </Reveal>
 
-              {/* Content */}
-              <div className="space-y-1.5">
-                <span className="text-sm font-mono font-bold text-foreground px-2.5 py-0.5 rounded border border-border bg-card shadow-xs">
+          <div className="lg:col-span-8 border-t border-[#d4d6cc]">
+            {MILESTONES.map((item, idx) => (
+              <Reveal
+                key={item.year}
+                delay={idx * 0.06}
+                className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-2 sm:gap-8 py-6 border-b border-[#d4d6cc] items-baseline"
+              >
+                <span className="font-mono text-[0.85rem] font-semibold text-[#35483b]">
                   {item.year}
                 </span>
-
-                <h3 className="text-lg sm:text-xl font-serif text-foreground font-normal pt-1.5">
-                  {item.role}
-                </h3>
-
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-mono text-muted-foreground">
-                  <span>{item.institution}</span>
-                  <span className="hidden sm:inline">•</span>
-                  <span className="flex items-center gap-1 shrink-0">
-                    <MapPin className="w-3.5 h-3.5 text-primary" />
-                    {item.location}
-                  </span>
+                <div>
+                  <h3 className="font-serif text-[1.5rem] font-medium text-[#1f2620] leading-snug">
+                    {item.role}
+                  </h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.875rem] text-[#555c53]">
+                    <span>{item.institution}</span>
+                    <span className="text-[#b6bdb2] hidden sm:inline">·</span>
+                    <span className="inline-flex items-center gap-1 text-[#4f6657] font-medium">
+                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                      {item.location}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 };
+
+export default ExperienceSection;

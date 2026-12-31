@@ -1,219 +1,235 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { SectionHeading } from '../ui/SectionHeading';
-import { clinicInfo } from '../../data/doctorData';
-import { getImage } from '../../lib/imageRegistry';
-import { 
-  MapPin, 
-  Clock, 
-  Phone, 
-  Check, 
-  Copy, 
-  ExternalLink, 
+import {
   Accessibility,
-  AlertCircle
+  ArrowUpRight,
+  Check,
+  Clock3,
+  Copy,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
 } from 'lucide-react';
-import { GoogleReviews } from '../ui/GoogleReviews';
-import { GoogleReviewButton } from '../ui/GoogleReviewButton';
+import { Reveal } from '@/components/ui/Reveal';
+import { ClinicStatusBadge } from '@/components/ui/ClinicStatusBadge';
+import { clinicInfo } from '@/data/doctorData';
+
+const DIRECTIONS_URL = 'https://maps.google.com/maps?cid=5709935782097990968';
+const WHATSAPP_URL = 'https://wa.me/916351539718';
+const EMBED_MAP_URL =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.497!2d70.7939566!3d22.2874149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959cb1c340bc7a1%3A0x4f3dc4575e3e3538!2sDr.%20Samir%20Prajapati-%20Internal%20Medicine%20in%20Rajkot!5e0!3m2!1sen!2sin!4v1696000000000!5m2!1sen!2sin';
 
 export const ClinicSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
-  const fullAddress = `${clinicInfo.address.line1}, ${clinicInfo.address.line2}, ${clinicInfo.address.city}, ${clinicInfo.address.state} ${clinicInfo.address.postalCode}`;
-  const googleMapsUrl = 'https://maps.google.com/maps?cid=5709935782097990968';
+  const fullAddress =
+    '2nd Floor, Clinic Center, 13 - Manahar Plot Corner, Vidhya Nagar Main Road, Opp. Patel Boarding, Rajkot, Gujarat 360005';
 
-  const copyAddress = () => {
-    navigator.clipboard.writeText(fullAddress);
+  const handleCopyAddress = () => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(fullAddress).catch(() => {});
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    window.setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="clinic" className="py-24 sm:py-32 border-t border-border relative bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          number="04 / CLINIC & PRACTICE"
-          title="Shree Maa Krupa Clinic &"
-          serifWord="Visiting Details"
-          subtitle="Consultation environment, hours, and directions for Dr. Samir Prajapati's practice in Rajkot."
-        />
-
-        {/* 2-Column Collage Catalogue Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-12 text-left">
-          
-          {/* Left: Authentic Practice Interior Catalogue Plate */}
-          <div className="lg:col-span-6 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative aspect-[16/11] rounded-3xl overflow-hidden border border-border/90 bg-card shadow-xl group"
-            >
-              {/* Catalogue Tab Header */}
-              <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-xs font-mono tracking-wider uppercase text-white font-semibold">
-                  PLATE NO. 02 • CLINIC SUITE
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-primary/90 text-primary-foreground font-mono text-xs uppercase tracking-wider font-semibold">
-                  EST. 2001
-                </span>
-              </div>
-
-              <img
-                src={getImage('clinicInterior')}
-                alt="Shree Maa Krupa Clinic, Rajkot"
-                className="w-full h-full object-cover brightness-[1.04] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-              
-              <div className="absolute bottom-6 left-6 right-6 z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/25 bg-black/75 backdrop-blur-md mb-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span className="text-xs font-mono tracking-wider uppercase text-white font-semibold">
-                    RAJKOT, GUJARAT
-                  </span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-serif font-light text-white leading-tight">
-                  Shree Maa Krupa Clinic (શ્રી મા કૃપા ક્લિનિક)
-                </h3>
-                <p className="text-sm font-mono text-neutral-200 mt-1.5">
-                  13 Manhar Plot Corner, Vidyanagar Main Road, Rajkot
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Accessibility & Comfort Plaque */}
-            <div className="p-4 rounded-2xl border border-border/80 bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-sm font-mono text-foreground shadow-xs">
-              <div className="flex items-center gap-2">
-                <Accessibility className="w-4 h-4 text-primary shrink-0" />
-                <span className="font-medium">2nd Floor with Elevator Access</span>
-              </div>
-              <div className="text-muted-foreground text-xs sm:text-sm">
-                Air-Conditioned Waiting Lounge
-              </div>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="bg-[#f0eee6] py-20 sm:py-28"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Header row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+          <Reveal>
+            <div className="editorial-kicker mb-4">
+              <span className="font-mono text-[11px]">07</span>
+              <span className="editorial-kicker-rule" />
+              <span>Visit &amp; Contact</span>
             </div>
-          </div>
+            <h2
+              id="contact-heading"
+              className="font-serif text-[clamp(2.35rem,4.5vw,3.65rem)] leading-[1.03] font-medium text-[#1f2620]"
+            >
+              Shree Maa Krupa <em className="text-[#35483b] font-normal">Clinic.</em>
+            </h2>
+          </Reveal>
 
-          {/* Right: Address & Schedule Catalogue Dossiers */}
-          <div className="lg:col-span-6 space-y-6">
-            
-            {/* Address & Navigation Dossier */}
-            <div className="rounded-3xl border border-border/90 bg-card overflow-hidden shadow-xs hover:border-primary/40 transition-colors">
-              <div className="flex items-center justify-between px-6 py-3.5 bg-muted/40 border-b border-border/70 text-xs sm:text-sm font-mono tracking-wider text-muted-foreground uppercase">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-primary" />
-                  <span className="font-semibold text-foreground">DOSSIER // CLINIC ADDRESS</span>
-                </div>
-                <span>LOC. 01</span>
-              </div>
+          <Reveal delay={0.08} className="max-w-sm">
+            <p className="text-[0.9375rem] leading-[1.7] text-[#555c53]">
+              Conveniently located on Vidhya Nagar Main Road, opposite Patel Boarding in central Rajkot.
+            </p>
+          </Reveal>
+        </div>
 
-              <div className="p-6 sm:p-7 space-y-4">
-                <div className="flex items-start gap-3 text-sm sm:text-base text-foreground/85 font-light leading-relaxed">
-                  <div className="space-y-1">
-                    <p className="text-foreground font-semibold">{clinicInfo.address.line1}</p>
-                    <p>{clinicInfo.address.line2}</p>
-                    <p>{clinicInfo.address.city}, {clinicInfo.address.state} — {clinicInfo.address.postalCode}</p>
-                    <p className="text-sm font-mono text-muted-foreground pt-1">
-                      Landmark: Opp. Patel Boarding, Virani Chowk
-                    </p>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/80">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          {/* Left: Structured contact & timings details */}
+          <Reveal className="lg:col-span-5 flex flex-col justify-between">
+            <div className="border-t border-[#d4d6cc]">
+              {/* Address */}
+              <div className="grid grid-cols-[40px_1fr] gap-4 py-5 border-b border-[#d4d6cc]">
+                <span className="w-10 h-10 rounded-full border border-[#cdd3c8] bg-[#fffefa] inline-flex items-center justify-center text-[#35483b]">
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4f6657]">
+                    Clinic Address
+                  </p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-[#1f2620] font-medium">
+                    {clinicInfo.address.line1}
+                  </p>
+                  <p className="text-[0.9375rem] leading-[1.6] text-[#454c44]">
+                    {clinicInfo.address.line2}
+                  </p>
+                  <p className="text-[0.9375rem] leading-[1.6] text-[#454c44]">
+                    {clinicInfo.address.city}, {clinicInfo.address.state} {clinicInfo.address.postalCode}
+                  </p>
                   <button
                     type="button"
-                    onClick={copyAddress}
-                    className="px-4 py-2 rounded-full border border-border bg-muted/60 text-sm font-mono text-foreground hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-2 cursor-pointer shadow-2xs"
+                    onClick={handleCopyAddress}
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-[#35483b] hover:text-[#1f2620] cursor-pointer transition-colors"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-primary" />
-                        <span className="text-primary font-semibold">Copied</span>
+                        <span className="text-emerald-700 font-semibold">Copied</span>
+                        <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy Address</span>
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Copy full address</span>
                       </>
                     )}
                   </button>
+                </div>
+              </div>
 
-                  <a
-                    href={googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-full border border-border bg-muted/60 text-sm font-mono text-foreground hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-1.5 shadow-2xs"
-                  >
-                    <span>Google Maps</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-
+              {/* Phone */}
+              <div className="grid grid-cols-[40px_1fr] gap-4 py-5 border-b border-[#d4d6cc]">
+                <span className="w-10 h-10 rounded-full border border-[#cdd3c8] bg-[#fffefa] inline-flex items-center justify-center text-[#35483b]">
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4f6657]">
+                    Telephone
+                  </p>
                   <a
                     href={`tel:${clinicInfo.phoneRaw}`}
-                    className="px-4 py-2 rounded-full border border-border bg-muted/60 text-sm font-mono text-foreground hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-1.5 shadow-2xs"
+                    className="mt-1 inline-block text-[1.05rem] font-semibold text-[#1f2620] hover:text-[#35483b] transition-colors tabular-nums"
                   >
-                    <Phone className="w-3.5 h-3.5 text-primary" />
-                    <span>{clinicInfo.phone}</span>
+                    {clinicInfo.phone}
+                  </a>
+                  <p className="text-[0.8125rem] text-[#5c635a] mt-0.5">
+                    06351539718 · Call for reception &amp; appointments
+                  </p>
+                </div>
+              </div>
+
+              {/* Hours */}
+              <div className="grid grid-cols-[40px_1fr] gap-4 py-5 border-b border-[#d4d6cc]">
+                <span className="w-10 h-10 rounded-full border border-[#cdd3c8] bg-[#fffefa] inline-flex items-center justify-center text-[#35483b]">
+                  <Clock3 className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4f6657]">
+                      Clinic Timings
+                    </p>
+                    <ClinicStatusBadge />
+                  </div>
+                  <div className="text-[0.9rem] space-y-1 pt-0.5">
+                    <div className="flex justify-between gap-4">
+                      <span className="font-medium text-[#1f2620]">Mon – Fri</span>
+                      <span className="text-[#454c44] tabular-nums">10:00 AM – 6:30 PM</span>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <span className="font-medium text-[#1f2620]">Saturday</span>
+                      <span className="text-[#454c44] tabular-nums">10:00 AM – 2:30 PM</span>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <span className="text-[#5c635a]">Sunday</span>
+                      <span className="text-[#5c635a]">Closed (Emergency On-Call)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* WhatsApp */}
+              <div className="grid grid-cols-[40px_1fr] gap-4 py-5 border-b border-[#d4d6cc]">
+                <span className="w-10 h-10 rounded-full border border-[#cdd3c8] bg-[#fffefa] inline-flex items-center justify-center text-[#35483b]">
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4f6657]">
+                    WhatsApp
+                  </p>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-[#1f2620] hover:text-[#35483b] transition-colors"
+                  >
+                    <span>Message clinic reception</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Consultation Timings Dossier */}
-            <div className="rounded-3xl border border-border/90 bg-card overflow-hidden shadow-xs hover:border-primary/40 transition-colors">
-              <div className="flex items-center justify-between px-6 py-3.5 bg-muted/40 border-b border-border/70 text-xs sm:text-sm font-mono tracking-wider text-muted-foreground uppercase">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-primary" />
-                  <span className="font-semibold text-foreground">DOSSIER // VISITING SCHEDULE</span>
-                </div>
-                <span className="text-primary font-semibold">WEEKLY SLOTS</span>
-              </div>
-
-              <div className="p-6 sm:p-7 space-y-3 font-mono text-sm sm:text-[15px] text-foreground/85">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-border/60 gap-1">
-                  <span className="text-foreground font-semibold">Monday – Friday:</span>
-                  <span className="text-muted-foreground">10:00 AM – 6:30 PM</span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-border/60 gap-1">
-                  <span className="text-foreground font-semibold">Saturday:</span>
-                  <span className="text-muted-foreground">10:00 AM – 2:30 PM</span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-0.5">
-                  <span className="text-muted-foreground font-medium">Sunday:</span>
-                  <span className="text-muted-foreground">Closed (Emergency On-Call)</span>
-                </div>
-              </div>
+            {/* Action buttons */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href={DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#35483b] hover:bg-[#28372e] text-[#f7f6f0] text-[0.875rem] font-semibold transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+              >
+                <Navigation className="w-4 h-4" aria-hidden="true" />
+                <span>Get Directions</span>
+              </a>
+              <a
+                href={`tel:${clinicInfo.phoneRaw}`}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-[#fffefa] hover:bg-[#e7ebe3] border border-[#b4beb2] text-[#1f2620] text-[0.875rem] font-semibold transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#35483b]" aria-hidden="true" />
+                <span>Call Clinic</span>
+              </a>
             </div>
-          </div>
+          </Reveal>
+
+          {/* Right: Live Embedded Google Map */}
+          <Reveal delay={0.1} className="lg:col-span-7 flex flex-col gap-4">
+            <div className="flex-1 min-h-[360px] lg:min-h-[450px] rounded-2xl overflow-hidden border border-[#d4d6cc] bg-[#e5e8df] shadow-card-soft">
+              <iframe
+                src={EMBED_MAP_URL}
+                title="Google Map showing Shree Maa Krupa Clinic — Dr. Samir Prajapati, Vidhya Nagar Main Road, Rajkot"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: '360px', filter: 'saturate(0.88)' }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[#fffefa] border border-[#dedfd6] px-5 py-3.5 text-[0.8125rem] text-[#454c44]">
+              <div className="flex items-center gap-2 font-medium text-[#1f2620]">
+                <Accessibility className="w-4 h-4 text-[#4f6657] shrink-0" aria-hidden="true" />
+                <span>2nd Floor with Elevator Access · AC Waiting Lounge</span>
+              </div>
+              <span className="text-[#5c635a]">શ્રી મા કૃપા ક્લિનિક · Rajkot</span>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Verified Google Reviews Integration */}
-        <div id="reviews" className="mt-16 sm:mt-20 pt-12 sm:pt-14 border-t border-border/80 text-left">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs sm:text-sm font-mono tracking-wider uppercase font-semibold mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                <span>Verified Patient Feedback</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-serif font-light text-foreground">
-                Patient Experiences &amp; <span className="italic">Google Reviews</span>
-              </h3>
-            </div>
-            <p className="text-sm font-mono text-muted-foreground sm:text-right">
-              Direct from Google Maps Verified Consultations • Shree Maa Krupa Clinic
-            </p>
-          </div>
-
-          <GoogleReviews />
-
-          {/* Exotic Google-Themed 'Write a Review' Button */}
-          <GoogleReviewButton />
-        </div>
-
+        {/* Emergency disclaimer strip */}
+        <p className="mt-10 pt-5 border-t border-[#d4d6cc] text-[0.8125rem] leading-[1.6] text-[#5c635a]">
+          <strong className="text-[#3f4740]">Medical Notice:</strong> {clinicInfo.emergencyNotice}
+        </p>
       </div>
     </section>
   );
 };
+
+export default ClinicSection;

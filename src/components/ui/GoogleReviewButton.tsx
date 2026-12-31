@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, ExternalLink, ShieldCheck } from 'lucide-react';
+import { ExternalLink, ShieldCheck, Star } from 'lucide-react';
 
 interface GoogleReviewButtonProps {
   className?: string;
@@ -10,19 +10,16 @@ export const GOOGLE_PROFILE_URL =
 
 export const GoogleReviewButton: React.FC<GoogleReviewButtonProps> = ({ className = '' }) => {
   return (
-    <div className={`flex flex-col items-center justify-center pt-8 pb-4 text-center ${className}`}>
-      {/* Exotic Premium Google Action Button */}
+    <div className={`flex flex-col items-center justify-center pt-8 pb-2 text-center ${className}`}>
       <a
         href={GOOGLE_PROFILE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Write a review for Dr. Samir Prajapati on Google"
-        className="group inline-flex items-center gap-3 sm:gap-4 px-4 sm:px-8 py-3 sm:py-4 rounded-full bg-card hover:bg-card/80 backdrop-blur-xl border border-border hover:border-primary/50 text-foreground shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer max-w-full"
+        aria-label="Leave a review for Dr. Samir Prajapati on Google Maps"
+        className="group inline-flex items-center gap-3.5 sm:gap-4 px-5 sm:px-7 py-3.5 rounded-full bg-[#fffefa] hover:bg-white border border-[#dedfd6] hover:border-[#4f6657] text-[#1f2620] shadow-[0_10px_28px_-18px_rgba(31,38,32,0.18)] hover:shadow-[0_18px_36px_-18px_rgba(40,55,46,0.22)] transition-all duration-300 hover:-translate-y-0.5 max-w-full"
       >
-
-        {/* Authentic Multi-Color Google "G" Icon */}
-        <div className="w-8 h-8 rounded-full bg-white shadow-xs p-1.5 flex items-center justify-center shrink-0 border border-neutral-100 group-hover:scale-110 transition-transform duration-300">
-          <svg viewBox="0 0 24 24" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <div className="w-9 h-9 rounded-full bg-white p-1.5 flex items-center justify-center shrink-0 border border-[#ecece4] group-hover:scale-105 transition-transform duration-300">
+          <svg viewBox="0 0 24 24" className="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path
               d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
               fill="#4285F4"
@@ -42,47 +39,38 @@ export const GoogleReviewButton: React.FC<GoogleReviewButtonProps> = ({ classNam
           </svg>
         </div>
 
-        {/* Text Details & Star Ratings */}
         <div className="flex flex-col text-left min-w-0">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs sm:text-base font-sans font-semibold tracking-wide text-foreground group-hover:text-primary transition-colors">
-              Write a Review on Google
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-[0.9375rem] font-semibold text-[#1f2620] group-hover:text-[#35483b] transition-colors">
+              Leave a Review on Google
             </span>
-            {/* Google Blue Verified Checkmark Badge */}
             <span
-              className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-mono tracking-wider font-semibold text-[#1a73e8] bg-[#e8f0fe] border border-[#d2e3fc]"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium text-[#1a73e8] bg-[#eef4fe] border border-[#d6e5fc]"
               title="Official Google Business Profile"
             >
-              <ShieldCheck className="w-3 h-3 text-[#1a73e8]" />
+              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
               <span>Verified</span>
             </span>
           </div>
-
           <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-            {/* 5 Golden Google Rating Stars */}
             <div className="flex items-center gap-0.5" aria-hidden="true">
               {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-[#FBBC05] text-[#FBBC05]"
-                />
+                <Star key={i} className="w-3.5 h-3.5 fill-[#FBBC05] text-[#FBBC05]" />
               ))}
             </div>
-            <span className="text-[11px] sm:text-sm font-mono text-muted-foreground group-hover:text-foreground transition-colors font-medium">
-              5.0 Star Practice • Rajkot
+            <span className="text-[0.75rem] font-medium text-[#5c635a]">
+              Shree Maa Krupa Clinic · Rajkot
             </span>
           </div>
         </div>
 
-        {/* Action Indicator Arrow */}
-        <div className="ml-1 sm:ml-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-muted/70 group-hover:bg-primary group-hover:text-primary-foreground flex items-center justify-center transition-all duration-300 text-muted-foreground shrink-0">
-          <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        <div className="ml-1 w-8 h-8 rounded-full bg-[#e7ebe3] group-hover:bg-[#35483b] group-hover:text-[#f7f6f0] flex items-center justify-center transition-colors text-[#35483b] shrink-0">
+          <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </div>
       </a>
 
-      {/* Subtle Reassurance Microcopy */}
-      <p className="mt-3 text-xs sm:text-sm font-mono text-muted-foreground max-w-md">
-        Verified Google Maps Listing • Help families in Rajkot find experienced internal medicine care
+      <p className="mt-3.5 text-[0.8125rem] text-[#5c635a] max-w-md">
+        Direct link to our verified Google Maps profile — help families in Rajkot make informed healthcare decisions.
       </p>
     </div>
   );

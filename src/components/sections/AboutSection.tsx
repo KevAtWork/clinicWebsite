@@ -1,159 +1,142 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { SectionHeading } from '../ui/SectionHeading';
-import { doctorProfile } from '../../data/doctorData';
-import { getImage } from '../../lib/imageRegistry';
-import { GraduationCap, Award, Stethoscope, Building2 } from 'lucide-react';
+import { ArrowUpRight, Award, Building2, GraduationCap, Stethoscope } from 'lucide-react';
+import { Reveal } from '@/components/ui/Reveal';
+import { doctorProfile } from '@/data/doctorData';
 
-const credentialsList = [
+const CREDENTIALS = [
   {
     icon: GraduationCap,
-    label: 'POSTGRADUATE DEGREE',
+    label: 'Postgraduate Degree',
     title: 'M.D. in Medicine (2001)',
-    institution: 'B.J. Medical College (BJMC) & Civil Hospital, Ahmedabad',
+    detail: 'B.J. Medical College (BJMC) & Civil Hospital, Ahmedabad',
   },
   {
     icon: Award,
-    label: 'UNDERGRADUATE MEDICINE',
+    label: 'Undergraduate Degree',
     title: 'M.B.B.S. (1997)',
-    institution: 'Smt. NHL Municipal Medical College / Gujarat University',
+    detail: 'Smt. NHL Municipal Medical College / Gujarat University',
   },
   {
     icon: Stethoscope,
-    label: 'ACADEMIC FACULTY',
-    title: 'Former Asst. Professor',
-    institution: 'Dept. of Medicine, V.S. General Hospital & NHL MMC (2004–2006)',
+    label: 'Academic Faculty',
+    title: 'Former Assistant Professor',
+    detail: 'Dept. of Medicine, V.S. General Hospital & NHL MMC (2004–2006)',
   },
   {
     icon: Building2,
-    label: 'COUNCIL & SOCIETIES',
-    title: 'GMC Reg. G-10961',
-    institution: 'Life Member, Association of Physicians of India (API) & ISCCM',
+    label: 'Medical Registration',
+    title: 'GMC Reg. No. G-10961',
+    detail: 'Life Member — API (2000), ISCCM (2003) & APR (2007)',
   },
 ];
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="profile" className="py-24 sm:py-32 relative border-t border-border bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          number="01 / PROFILE"
-          title="Academic Pedigree &"
-          serifWord="Clinical Authority"
-          subtitle="A comprehensive internal medicine foundation shaped across premier university hospitals and private practice."
-        />
-
-        {/* 2-Column Editorial Profile */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mt-12 text-left">
-          
-          {/* Left: Consultation Suite Photograph + Overlapping Collage Stats */}
-          <div className="lg:col-span-5 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-card border border-border/90 shadow-xl group"
-            >
-              {/* Archival Catalogue Stamp Bar */}
-              <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 z-20 flex items-center justify-between pointer-events-none gap-2">
-                <span className="px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono tracking-wider uppercase text-white font-semibold truncate">
-                  PLATE NO. 01 • CONSULTATION SUITE
-                </span>
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0" />
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="bg-[#eeeee7] py-20 sm:py-28 border-b border-[#dedfd6]"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left column: authentic portrait plate + philosophy card */}
+          <Reveal className="lg:col-span-5 relative">
+            <div className="relative max-w-[440px] mx-auto lg:mx-0">
+              <div className="relative rounded-[1.5rem] overflow-hidden border border-[#d6dad0] bg-gradient-to-b from-[#e4e9e1] to-[#d6ddd2] pt-8 px-6 shadow-editorial">
+                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#35483b] mb-3">
+                  <span>Physician Profile</span>
+                  <span>GMC G-10961</span>
+                </div>
+                <img
+                  src="/images/dr_samir_transparent.png"
+                  alt="Portrait of Dr. Samir Prajapati, Consultant Physician in Internal Medicine, Rajkot"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto max-h-[430px] object-contain object-bottom mx-auto select-none"
+                />
               </div>
 
-              <img
-                src={getImage('aboutConsultationOffice')}
-                alt="Dr. Samir Prajapati Consultation Suite at Shree Maa Krupa Clinic"
-                className="w-full h-full object-cover brightness-[1.04] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-              
-              <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-10">
-                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-mono tracking-wider uppercase text-white font-medium mb-1.5 sm:mb-2">
-                  ESTABLISHED 2001
-                </div>
-                <h3 className="text-lg sm:text-2xl font-light font-serif text-white">
-                  Shree Maa Krupa Clinic
-                </h3>
-                <p className="text-xs sm:text-sm font-mono text-neutral-200 mt-1">
-                  13 Manhar Plot Corner, Vidyanagar Main Road, Rajkot
+              {/* Overlapping editorial note card */}
+              <div className="relative sm:absolute sm:-right-6 sm:-bottom-7 mt-4 sm:mt-0 max-w-full sm:max-w-[270px] rounded-xl bg-[#fffefa] border border-[#dedfd6] p-5 shadow-card-soft">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4f6657]">
+                  A personal approach
+                </p>
+                <p className="mt-2 font-serif text-[1.25rem] leading-[1.25] text-[#1f2620]">
+                  Good medicine begins with listening, and always leaves room for questions.
                 </p>
               </div>
-            </motion.div>
-
-            {/* Collage Catalogue Stats Plaque */}
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-3 p-3.5 sm:p-5 rounded-2xl border border-border/80 bg-card shadow-sm text-center font-mono">
-              <div className="space-y-0.5">
-                <div className="text-lg sm:text-2xl font-serif text-foreground font-semibold">25+</div>
-                <div className="text-[10px] sm:text-xs uppercase text-foreground/80 tracking-wider font-semibold">Years Practice</div>
-              </div>
-              <div className="border-x border-border/80 px-1 space-y-0.5">
-                <div className="text-lg sm:text-2xl font-serif text-foreground font-semibold">40k+</div>
-                <div className="text-[10px] sm:text-xs uppercase text-foreground/80 tracking-wider font-semibold">Patients Treated</div>
-              </div>
-              <div className="space-y-0.5">
-                <div className="text-lg sm:text-2xl font-serif text-foreground font-semibold">3</div>
-                <div className="text-[10px] sm:text-xs uppercase text-foreground/80 tracking-wider font-semibold">Languages</div>
-              </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right: Narrative Bio + Collage Catalogue Credential Dossiers */}
-          <div className="lg:col-span-7 space-y-8">
-            
-            {/* Biography Narrative */}
-            <div className="space-y-4 text-foreground/85 font-light text-base leading-relaxed">
-              <p className="text-lg font-serif italic text-foreground leading-relaxed pl-4 border-l-2 border-primary/50">
-                "{doctorProfile.philosophy.quote}"
-              </p>
-
-              <p>
-                Dr. Samir Prajapati earned his postgraduate Master of Medicine (M.D.) from B.J. Medical College and Civil Hospital, Ahmedabad in 2001. Prior to establishing full-time private clinical practice in Rajkot, he served as Assistant Professor of Medicine at V.S. General Hospital &amp; NHL MMC (2004–2006), training physicians and overseeing critical acute medical units.
-              </p>
-
-              <p>
-                His clinical acumen centers on decisive cardiometabolic risk reversal (Hypertension &amp; Type 2 Diabetes), resolving prolonged fevers of unknown origin (PUO), and long-term rheumatological joint care. Consultations are conducted seamlessly in English, ગુજરાતી, and हिंदी.
-              </p>
+          {/* Right column: editorial biography & credentials */}
+          <Reveal className="lg:col-span-7 text-left sm:pt-2" delay={0.08}>
+            <div className="editorial-kicker mb-4">
+              <span className="font-mono text-[11px]">01</span>
+              <span className="editorial-kicker-rule" />
+              <span>About the Doctor</span>
             </div>
 
-            {/* Catalogue Credential Dossiers (Collage Style) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              {credentialsList.map((cred, idx) => {
+            <h2
+              id="about-heading"
+              className="font-serif text-[clamp(2.35rem,4.5vw,3.65rem)] leading-[1.03] font-medium text-[#1f2620]"
+            >
+              Academic rigor, <em className="text-[#35483b] font-normal">personal care.</em>
+            </h2>
+
+            <p className="mt-5 text-[1.02rem] leading-[1.75] text-[#454c44] max-w-2xl">
+              Dr. Samir Prajapati completed his postgraduate Doctorate in Medicine (M.D.) from
+              B.J. Medical College and Civil Hospital, Ahmedabad in 2001. Before building his
+              long-standing practice in Rajkot, he served as Assistant Professor of Medicine at
+              V.S. General Hospital &amp; Smt. NHL Municipal Medical College (2004–2006).
+            </p>
+
+            <blockquote className="mt-7 pl-5 border-l-2 border-[#718477] max-w-2xl">
+              <p className="font-serif italic text-[1.35rem] sm:text-[1.5rem] leading-[1.3] text-[#1f2620]">
+                “{doctorProfile.philosophy.quote}”
+              </p>
+              <footer className="mt-2 text-[0.8125rem] text-[#5c635a]">
+                — Dr. Samir Prajapati · English, ગુજરાતી &amp; हिंदी
+              </footer>
+            </blockquote>
+
+            {/* Clean credentials grid */}
+            <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {CREDENTIALS.map((cred) => {
                 const Icon = cred.icon;
                 return (
                   <div
-                    key={idx}
-                    className="group relative rounded-2xl border border-border/90 bg-card hover:border-primary/50 transition-all duration-300 overflow-hidden shadow-xs hover:shadow-md hover:-translate-y-0.5"
+                    key={cred.title}
+                    className="rounded-xl bg-[#fffefa] border border-[#dedfd6] p-5 transition-all duration-300 hover:border-[#4f6657]/45 hover:-translate-y-0.5 hover:shadow-card-soft"
                   >
-                    {/* Archival Tab Header */}
-                    <div className="flex items-center justify-between px-3.5 sm:px-4 py-2 sm:py-2.5 bg-muted/40 border-b border-border/70 text-xs font-mono tracking-wider text-foreground/80 uppercase gap-1">
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <Icon className="w-3 h-3 text-primary shrink-0" />
-                        <span className="truncate">{cred.label}</span>
-                      </div>
-                      <span className="font-semibold text-foreground/70 shrink-0">ARCHIVE 0{idx + 1}</span>
+                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4f6657]">
+                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{cred.label}</span>
                     </div>
-
-                    <div className="p-4 space-y-1 text-left">
-                      <div className="text-sm sm:text-base font-serif text-foreground font-medium group-hover:text-primary transition-colors">
-                        {cred.title}
-                      </div>
-                      <div className="text-sm font-mono text-muted-foreground leading-normal">
-                        {cred.institution}
-                      </div>
-                    </div>
+                    <h3 className="mt-2.5 font-serif text-[1.3rem] font-semibold text-[#1f2620] leading-snug">
+                      {cred.title}
+                    </h3>
+                    <p className="mt-1 text-[0.875rem] leading-[1.55] text-[#555c53]">
+                      {cred.detail}
+                    </p>
                   </div>
                 );
               })}
             </div>
 
-          </div>
-
+            <div className="mt-8">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[#35483b] hover:text-[#1f2620] transition-colors group"
+              >
+                <span>View clinic timings &amp; directions</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </a>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
   );
 };
+
+export default AboutSection;
