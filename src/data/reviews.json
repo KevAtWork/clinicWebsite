@@ -1,6 +1,70 @@
 {
   "rating": 4.9,
   "totalReviews": 53,
-  "lastUpdated": "",
-  "reviews": []
+  "lastUpdated": "2026-12-31T13:15:47.736Z",
+  "reviews": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2paSWRtZFNXbDlLVDJONGRXRkZORTFpYzNCVWNsRRAB",
+      "author": "Kaivalya Prajapati",
+      "rating": 5,
+      "relativeTime": "3 months ago",
+      "text": "Very friendly, considers and prioritises his patients first. Good listener..."
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2tsU1ZUVkZOV281YTJOMlNWcHhXamh5YXpjMU1GRRAB",
+      "author": "Ved Chatvani",
+      "rating": 5,
+      "relativeTime": "3 months ago",
+      "text": "Best doctor ever and best advice almost instantly knows what might be the root cause and solves it directly"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21SZmRYZ3RjSE5DU25kUWNqaHlWR2cyZEc5NlEwRRAB",
+      "author": "Gaurav Patel",
+      "rating": 5,
+      "relativeTime": "5 months ago",
+      "text": "One of the best doctor, i consulted them since last 4 years for my mother."
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pGSFJVNVRNVzVtVVVWTFpuRmxSbVI2VkcxMUxVRRAB",
+      "author": "Asha Jariya",
+      "rating": 1,
+      "relativeTime": "2 months ago",
+      "text": "Vary Good and good nature and vary understand the pension"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUR1Z2ZUcmhRRRAB",
+      "author": "Anshul D Jha",
+      "rating": 5,
+      "relativeTime": "4 years ago",
+      "text": "Rock solid analysis and root cause analysis with reports and symptoms of patient , his diagnostic and consultation comes with rich experience of high volume of patients over years. The prescription is effective and I wouldn’t consider any better alternative for my treatment. Que is always long and I suggest taking prior appointment before visiting the branch."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNSN0syU1JBEAE",
+      "author": "Vivek Bhorania",
+      "rating": 5,
+      "relativeTime": "Edited 3 years ago",
+      "text": "The best Doctor ever I had met.\nHe is so friendly, calm and so good in understanding every individuals situation.\nI felt better after taking treatment from him...5🌟\nBig fan of You, Sir."
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNkd1BtLUZnEAE",
+      "author": "Gaurav Patel",
+      "rating": 5,
+      "relativeTime": "2 years ago",
+      "text": "My mom was suffering till one month for heavy breathing. I visited the three hospital for the same. Than Dr. Sameer start Consulting for my mom. Within 3 days he solved all the problems. Dr. Sameer is great doctor. Thank you Sir."
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNiNHU2X3hBRRAB",
+      "author": "Smit Prajapati",
+      "rating": 5,
+      "relativeTime": "2 years ago",
+      "text": "Dr.samir prajapati provided exceptional care during my visit. They were attentive, professional, and made me feel comfortable throughout. The staff was friendly and efficient. Highly recommend!"
+    },
+    {
+      "id": "ChdDSUhNMG9nS0VJQ0FnSUNoMGZ6aWd3RRAB",
+      "author": "Nitin Maradiya",
+      "rating": 5,
+      "relativeTime": "3 years ago",
+      "text": "Highly knowledgeable and humble doctor of the city. I done my father's treatment under the samir sir. Perfectly diagnosed by sir and taken care as a friend. I always go for doctor samir prajapati sir for my family's health issues. I saw as my family physician truly. Highly recommended."
+    }
+  ]
 }
