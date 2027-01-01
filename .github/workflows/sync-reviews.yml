@@ -1,11 +1,6 @@
 name: Sync Google Reviews (SerpApi)
 
 on:
-  push:
-    branches:
-      - feat/editorial-reviews-mobile-fixes
-    paths:
-      - '.github/workflows/sync-reviews.yml'
   schedule:
     - cron: '0 3 */10 * *'
   workflow_dispatch:
